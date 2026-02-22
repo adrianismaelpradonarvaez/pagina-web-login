@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora con jQuery y Bootstrap</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        .calculadora-container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .resultado {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="calculadora-container bg-light">
+            <h2 class="text-center mb-4">Calculadora con jQuery</h2>
+            
+            <div class="mb-3">
+                <label for="valor1" class="form-label">Primer número:</label>
+                <input type="number" class="form-control" id="valor1" step="any">
+            </div>
+            
+            <div class="mb-3">
+                <label for="valor2" class="form-label">Segundo número:</label>
+                <input type="number" class="form-control" id="valor2" step="any">
+            </div>
+            
+            <div class="row mb-3">
+                <div class="col-3">
+                    <button class="btn btn-primary w-100" id="btn-sumar">+</button>
+                </div>
+                <div class="col-3">
+                    <button class="btn btn-primary w-100" id="btn-restar">-</button>
+                </div>
+                <div class="col-3">
+                    <button class="btn btn-primary w-100" id="btn-multiplicar">×</button>
+                </div>
+                <div class="col-3">
+                    <button class="btn btn-primary w-100" id="btn-dividir">÷</button>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="resultado" class="form-label">Resultado:</label>
+                <input type="text" class="form-control resultado" id="resultado" readonly>
+            </div>
+            
+            <div class="alert alert-info mt-3" id="mensaje" style="display: none;"></div>
+        </div>
+    </div>
+    
+    <!-- jQuery y Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            
+            function calcular(operacion) {
+                // Obtener valores
+                let num1 = parseFloat($('#valor1').val());
+                let num2 = parseFloat($('#valor2').val());
+                let resultado;
+                
+                // Validar entradas
+                if (isNaN(num1) || isNaN(num2)) {
+                    $('#mensaje').removeClass('alert-info').addClass('alert-danger')
+                               .text('Por favor, ingrese números válidos').show();
+                    $('#resultado').val('');
+                    return;
+                }
+                
+                // Realizar operación
+                switch(operacion) {
+                    case 'sumar':
+                        resultado = num1 + num2;
+                        break;
+                    case 'restar':
+                        resultado = num1 - num2;
+                        break;
+                    case 'multiplicar':
+                        resultado = num1 * num2;
+                        break;
+                    case 'dividir':
+                        if (num2 === 0) {
+                            $('#mensaje').removeClass('alert-info').addClass('alert-danger')
+                                       .text('Error: No se puede dividir por cero').show();
+                            $('#resultado').val('');
+                            return;
+                        }
+                        resultado = num1 / num2;
+                        break;
+                }
+                
+                // Mostrar resultado
+                $('#resultado').val(resultado);
+                $('#mensaje').hide();
+            }
+            
+            // Eventos de los botones
+            $('#btn-sumar').click(function() { calcular('sumar'); });
+            $('#btn-restar').click(function() { calcular('restar'); });
+            $('#btn-multiplicar').click(function() { calcular('multiplicar'); });
+            $('#btn-dividir').click(function() { calcular('dividir'); });
+            
+            // Validación en tiempo real (opcional)
+            $('input[type="number"]').on('input', function() {
+                $('#mensaje').hide();
+            });
+        });
+    </script>
+</body>
+</html>
